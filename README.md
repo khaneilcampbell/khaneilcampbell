@@ -15,27 +15,48 @@ I bring that same discipline to AI. I build agents and integrations with Claude,
 ### What I do
 
 - **Discovery and scoping.** Turn a stakeholder's request into requirements I label verified, proposed or needs evidence, before writing code.
-- **Agents and LLM integration.** Claude through the Anthropic API and MCP servers, CrewAI multi-agent pipelines and n8n workflows wired into real tools like Stripe, Canva, GitHub and email.
-- **Integrations and data.** Policy-scoped data APIs over PostgreSQL for n8n and agents, signed workflow-start paths, and durable storage for agent outputs.
+- **Agents and LLM integration.** Claude through the Anthropic API and MCP servers, OpenAI as a fallback, CrewAI multi-agent pipelines and n8n workflows wired into real tools like Stripe, Canva, GitHub and email.
+- **Integrations and data.** Policy-scoped data APIs over PostgreSQL for n8n and agents, signed workflow-start paths, scheduled jobs, and durable storage for agent outputs.
 - **Shipping with guardrails.** Schema validation and citation checks on model output, spend caps, human approval gates, CI tests, secret scanning, CodeQL and strict Content Security Policies.
 - **Adoption.** Runbooks, setup guides and knowledge articles written in the Knowledge-Centered Service style I used on the service desk.
 
-### Selected work
+### Featured projects
 
-| Project | Problem → what I built → how it's verified → outcome |
-|---|---|
-| [**Atlas**](https://github.com/khaneilcampbell/ai-ops-atlas) | I needed one place to see and run every agent, workflow and repository I operate. Built a Tauri (Rust + React/TypeScript) Mac app and a Cloudflare Pages web build around Mission Control: a natural-language goal is planned and previewed, then waits for my approval before any agent starts. Latest additions (Dec 14): a Library document workspace with file signature checks (a file must match its claimed type), an in-app PDF reader with find and selectable text, a PowerPoint slide viewer and pinned documents. An Intelligence Inbox validator and dry run checks Claude handoffs for schema, evidence, secrets, duplicates and read-first rules, without writing to any database. Business Operations step 5 adds seven separate KPI layers to agent work reports (a layer Atlas cannot read is shown as such, not as zero), with commercial outcomes marked "Not recorded yet" until a verified sales ledger is read, and a learning loop that calibrates forecasts only from verified past outcome checks. A Path to First Revenue milestone is set at $100 from 5 paying customers within 30 days, with the $50 budget ceiling unchanged. A Task Center crash on decision approvals is fixed, with a regression test. Earlier addition (Dec 13): a Decision Center in Mission Control. Each decision is a proposal bound to an exact action plan, with labelled costs and risks. Once I approve it, each action is sent once, and an n8n workflow opens a draft PR on khaneilcampbell.com and reports back with a nonce-checked report. Atlas then verifies that draft on GitHub through a read-only, allowlisted path and records my merge as accepted before closing the decision with an outcome. The send path stays off until a live flag is set. Earlier additions (Dec 10–11): a Business Operations activation with a Path to First Revenue mission that models costs, break-even and go/no-go before any spend, four commercial skills (profitability modeling, commercial viability, revenue performance and outcome evaluation) with recommend-only grants, and a Passion Product 001 commerce initiative with 0–100 opportunity scoring, an 11-step lifecycle and a $50 budget ceiling where I approve every commercial action. Also ready-made mission templates, agent assignment that hands a step to a capable backup when the usual lead can't do it, and a run ledger health check that compares n8n executions with runs recorded in Atlas. A Dec 7 bug that refused run recording for goal-linked runs was traced to a Postgres array-parameter issue and fixed, with a real-Postgres test in CI and a written incident report. Earlier additions (Dec 10): a learning loop that saves a fixed-rule evaluation of each finished mission step and the agents' own lessons as unverified records, with dry runs excluded and no automatic changes to prompts, limits or permissions; and Intelligence 2.0 work that selects the simplest execution strategy for each plan, scopes mission memory to each mission's areas, prevents duplicate live sends, enforces a server-side autonomy ceiling, and counts a deliverable as verified only after my acceptance or an independent review. Also an intelligence gateway that decides every Claude call before it runs, with per-agent budgets, an emergency stop, run limits, fail-closed behavior and an audit log; a Skills Engine with a skill registry, authorization, dry-run-first skill runs with recorded evidence, and a Skill Runner for research skills, with Claude web search enabled for research calls; and an Intel Explorer with six views (architecture, agent network, memory, execution flows, missions and system health) plus an optional 3D view. Earlier additions: a production audit that added nightly encrypted database backups with a restore drill, health checks that flag n8n workflows keeping no failed runs, and a first-load split that moved the 3D engine out of the main download; an on-demand Run action that starts allow-listed n8n workflows through a signed, capped start; strategic objective tracking and six-step outcome checks that count only verified results; a Memory Intelligence Center where missions pull in relevant memory; 21 agent mission contracts that name each agent's plays, approvals and handoffs; agent work reports with PDF and workbook exports for every run; and Nina, a website engineer agent with a website reliability monitor. Also Living City, an agent simulation (simulation only), and Atlas Compass, a life-strategy dashboard built from recorded figures. Verified with 139 test files, Playwright visual checks and CodeQL in CI. Outcome: lazy-loaded pages cut the entry bundle from 413 KB to 223 KB gzip, and the first-load split reduced the main chunk from 2,974 KB to 2,001 KB. Stack: TypeScript, React, Rust (Tauri), PostgreSQL, Cloudflare Pages, n8n, Claude, pdf.js. |
-| [**Benjaire Flow**](https://benjaire.com/digital/flow) | Small service firms lose leads in their inbox. Built six importable n8n workflows: Claude sorts each website inquiry and drafts a reply for the owner to approve (it never sends to prospects), with reminders, a weekly digest and error alerts behind a Cloudflare Worker form with Turnstile. 17 test scenarios run before go-live, and an eval suite scores the sorting on 60 labeled inquiries: 100% spam and budget accuracy, 98% service match, 5 of 5 prompt-injection attempts resisted. Released as v1.0 with Stripe checkout. |
-| [**Multi-Agent Commerce Pipeline**](https://github.com/khaneilcampbell/multi-agent-commerce-pipeline) | Take a digital product from idea to sale without manual handoffs. CrewAI agents on Claude plan the brand and listings, Canva's MCP server makes the designs, and Stripe sells them from a static storefront, run by systemd on a Linux VPS. New products stay drafts until I approve them, Stripe calls are idempotent, and 58 tests, gitleaks and pip-audit run in CI. |
-| [**Splunk Brute Force Detection Lab**](https://github.com/khaneilcampbell/splunk-bruteforce-detection-lab) | Detection and observability from end to end. Simulated SMB brute force from Kali on Windows 11, caught it with a Splunk threshold alert (81 failed logons) and wrote triage notes automatically in Python through the Splunk REST API, with unit tests and step-by-step evidence |
+#### [Atlas](https://github.com/khaneilcampbell/ai-ops-atlas): AI operations control plane
+
+- **Problem:** I needed one place to see, plan and run every agent, workflow and repository I operate, without letting agents act unchecked.
+- **Built:** A Tauri (Rust + React/TypeScript) Mac app and a Cloudflare Pages web build around Mission Control. A goal is planned and previewed, then waits for my approval before any agent starts. Recent additions include a Career Execution Agent that drafts tailored job materials from an uploaded or saved resume and files them in an Output Library; a Mission heartbeat, a scheduled GitHub Actions timer that re-checks open missions every 15 minutes; Intelligence Evolution Phase 1, with an AI capability registry, bounded delegation contracts and owner-approved knowledge intake; and Agent Intelligence Reports, one model feeding PDF, workbook and in-app reports with a stated basis for every statement. Earlier work includes a Decision Center that binds each approved action to an exact plan and sends it once, a Library with file signature checks and an in-app PDF reader, and an intelligence gateway with per-agent budgets, an emergency stop and an audit log.
+- **Stack:** TypeScript, React, Rust (Tauri), PostgreSQL, Cloudflare Pages, n8n, Claude, OpenAI API, pdf.js.
+- **Impact:** Lazy-loaded pages cut the entry bundle from 413 KB to 223 KB gzip, and the first-load split reduced the main chunk from 2,974 KB to 2,001 KB. Verified with 139 test files, Playwright visual checks and CodeQL in CI. A live reports endpoint 500 was traced to a database client behaviour and fixed, with a regression test.
+
+#### [Benjaire Flow](https://benjaire.com/digital/flow): lead handling for small service firms
+
+- **Problem:** Small service firms lose leads in their inbox.
+- **Built:** Six importable n8n workflows. Claude sorts each website inquiry and drafts a reply for the owner to approve (it never sends to prospects), with reminders, a weekly digest and error alerts, behind a Cloudflare Worker form with Turnstile.
+- **Stack:** n8n, Claude, Cloudflare Workers, Turnstile, Stripe.
+- **Impact:** Released as v1.0 with Stripe checkout. 17 test scenarios run before go-live. An eval suite scores the sorting on 60 labeled inquiries: 100% spam and budget accuracy, 98% service match, and 5 of 5 prompt-injection attempts resisted.
+
+#### [Multi-Agent Commerce Pipeline](https://github.com/khaneilcampbell/multi-agent-commerce-pipeline): idea to sale without manual handoffs
+
+- **Problem:** Turning a digital product idea into a sellable listing involved too many manual handoffs.
+- **Built:** CrewAI agents on Claude plan the brand and listings, Canva's MCP server produces the designs, and Stripe sells them from a static storefront. The pipeline runs under systemd on a Linux VPS.
+- **Stack:** Python, CrewAI, Claude, Canva MCP, Stripe, systemd on Linux VPS.
+- **Impact:** New products stay drafts until I approve them, Stripe calls are idempotent, and 58 tests, gitleaks and pip-audit run in CI.
+
+#### [Splunk Brute Force Detection Lab](https://github.com/khaneilcampbell/splunk-bruteforce-detection-lab): detection engineering end to end
+
+- **Problem:** Brute-force logon attempts need to be detected and triaged quickly.
+- **Built:** Simulated SMB brute force from Kali against Windows 11, then detected it with a Splunk threshold alert and wrote triage notes automatically in Python through the Splunk REST API.
+- **Stack:** Splunk, SPL, Python, Kali, Windows 11, MITRE ATT&CK.
+- **Impact:** The alert caught the simulated attack (81 failed logons). Unit tests and step-by-step evidence are included in the repository.
 
 ### Recent activity
 
-- **2026-12-14** — Atlas: Library document workspace with file signature checks, an in-app PDF reader, a PowerPoint slide viewer and pinned documents (#700).
-- **2026-12-14** — Atlas: Intelligence Inbox validator and dry run for Claude handoffs, checking schema, evidence, secrets and duplicates without writing to any database (#697).
-- **2026-12-14** — Atlas: Business Operations step 5, with seven KPI layers in agent work reports and a learning loop that calibrates forecasts only from verified outcome checks (#705).
-- **2026-12-14** — Atlas: fixed a Task Center crash on decision approvals, with a regression test (#705).
-- **2026-12-13** — Atlas: Decision Center in Mission Control, with proposals bound to exact action plans, send-once approved actions and outcomes checked on GitHub, behind a feature flag (#696).
+- **2026-12-15**: Atlas: Career Execution Agent accepts an uploaded PDF or Word resume, read on the device, and files drafts in the Output Library (#718).
+- **2026-12-15**: Atlas: Mission heartbeat, a scheduled GitHub timer that re-checks open missions every 15 minutes (#716).
+- **2026-12-15**: Atlas: Intelligence Evolution Phase 1 and knowledge intake, with an AI capability registry, delegation contracts and owner-only approval of knowledge records (#715).
+- **2026-12-15**: Atlas: Agent Intelligence Reports, one model for PDF, workbook and in-app reports, plus a fix for a reports endpoint error on the live server (#714, #717).
+- **2026-12-14**: Atlas: data consistency monitor ("Is Atlas in step?") that compares the agent catalog with live n8n workflows, and a Commercial Hub (#708).
 
 ### Latest on GitHub
 
@@ -52,13 +73,13 @@ I bring that same discipline to AI. I build agents and integrations with Claude,
 | [**multi-agent-commerce-pipeline**](https://github.com/khaneilcampbell/multi-agent-commerce-pipeline) ★2 | Multi-agent product pipeline: CrewAI agents on Claude, Canva MCP, and Shopify, deployed on a Linux VPS `ai-agents` `anthropic` `crewai` `mcp` | Python | 2026-11-11 |
 <!-- AUTO:REPOS:END -->
 
-### Stack
+### Tech stack
 
 | Area | Tools |
 |---|---|
-| **AI and agents** | Claude, Claude Code, Anthropic API, MCP servers and connectors, CrewAI, n8n |
+| **AI and agents** | Claude, Claude Code, Anthropic API, OpenAI API, MCP servers and connectors, CrewAI, n8n, Ollama |
 | **Languages** | Python, TypeScript, Rust (Tauri), PowerShell, SQL, Splunk SPL |
-| **Frontend and testing** | React, Apple MusicKit, Playwright visual checks, performance budgets, pdf.js |
+| **Frontend and testing** | React, Tauri, Apple MusicKit, Playwright visual checks, performance budgets, pdf.js |
 | **Data and storage** | PostgreSQL (Supabase), Cloudflare D1 and R2 |
 | **Cloud, CI/CD and infrastructure** | GitHub Actions, Cloudflare Workers, Pages and Access, Linux VPS with systemd, Docker, Git |
 | **Security and observability** | Splunk Enterprise, CodeQL, gitleaks, pip-audit, Dependabot, CSP, MITRE ATT&CK, NIST incident response |
