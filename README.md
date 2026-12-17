@@ -16,8 +16,8 @@ I bring that same discipline to AI. I build agents and integrations with Claude,
 
 - **Discovery and scoping.** Turn a stakeholder's request into requirements I label verified, proposed or needs evidence, before writing code.
 - **Agents and LLM integration.** Claude through the Anthropic API and MCP servers, OpenAI as a fallback, CrewAI multi-agent pipelines and n8n workflows wired into real tools like Stripe, Canva, GitHub and email.
-- **Integrations and data.** Policy-scoped data APIs over PostgreSQL for n8n and agents, signed workflow-start paths, scheduled jobs, and durable storage for agent outputs.
-- **Shipping with guardrails.** Schema validation and citation checks on model output, spend caps, human approval gates, CI tests, secret scanning, CodeQL and strict Content Security Policies.
+- **Integrations and data.** Policy-scoped data APIs over PostgreSQL for n8n and agents, read-only context bridges for external AI assistants, signed workflow-start paths, scheduled jobs, and durable storage for agent outputs.
+- **Shipping with guardrails.** Schema validation and citation checks on model output, fact-checking of sourced results, spend caps, human approval gates, CI tests, secret scanning, CodeQL and strict Content Security Policies.
 - **Adoption.** Runbooks, setup guides and knowledge articles written in the Knowledge-Centered Service style I used on the service desk.
 
 ### Featured projects
@@ -25,8 +25,8 @@ I bring that same discipline to AI. I build agents and integrations with Claude,
 #### [Atlas](https://github.com/khaneilcampbell/ai-ops-atlas): AI operations control plane
 
 - **Problem:** I needed one place to see, plan and run every agent, workflow and repository I operate, without letting agents act unchecked.
-- **Built:** A Tauri (Rust + React/TypeScript) Mac app and a Cloudflare Pages web build around Mission Control. A goal is planned and previewed, then waits for my approval before any agent starts. Recent additions include Enterprise Intelligence Phase 1, which adds a company strategy registry, seven corporate functions, a professional profile for every AI and orchestration agent, and mission briefs; an assignment with no outcome, acceptance criteria, profile or granted tool is refused before it is sent. The Task Center now sorts waiting tasks by owner, and replaced weekly tasks close on their own. A Career Execution Agent drafts tailored job materials from an uploaded or saved resume and files them in an Output Library; a Mission heartbeat, a scheduled GitHub Actions timer, re-checks open missions every 15 minutes; Intelligence Evolution Phase 1 adds an AI capability registry, bounded delegation contracts and owner-approved knowledge intake; and Agent Intelligence Reports produce PDF, workbook and in-app reports from one model, with a stated basis for every statement. Earlier work includes a Decision Center that binds each approved action to an exact plan and sends it once, a Library with file signature checks and an in-app PDF reader, and an intelligence gateway with per-agent budgets, an emergency stop and an audit log.
-- **Stack:** TypeScript, React, Rust (Tauri), PostgreSQL, Cloudflare Pages, n8n, Claude, OpenAI API, pdf.js.
+- **Built:** A Tauri (Rust + React/TypeScript) Mac app and a Cloudflare Pages web build around Mission Control. A goal is planned and previewed, then waits for my approval before any agent starts. Latest work includes a read-only Context Bridge that gives ChatGPT a redacted context pack (its MCP endpoint is built but switched off), a verification gate that checks sourced mission results before they count as verified, live finance review and viability steps in n8n, launch drafts that wait for my product choice, and a Mac app that runs goals and missions behind Touch ID. Earlier work includes Enterprise Intelligence Phase 1 (a company strategy registry, corporate functions, agent profiles and mission briefs), a Career Execution Agent, a Decision Center that binds each approved action to an exact plan, a Library with file signature checks, Agent Intelligence Reports, and an intelligence gateway with per-agent budgets, an emergency stop and an audit log.
+- **Stack:** TypeScript, React, Rust (Tauri), PostgreSQL, Cloudflare Pages and Workers, n8n, Claude, OpenAI API, pdf.js.
 - **Impact:** Lazy-loaded pages cut the entry bundle from 413 KB to 223 KB gzip, and the first-load split reduced the main chunk from 2,974 KB to 2,001 KB. Verified with 139 test files, Playwright visual checks and CodeQL in CI. A live reports endpoint 500 was traced to a database client behaviour and fixed, with a regression test.
 
 #### [Benjaire Flow](https://benjaire.com/digital/flow): lead handling for small service firms
@@ -52,11 +52,11 @@ I bring that same discipline to AI. I build agents and integrations with Claude,
 
 ### Recent activity
 
-- **2026-12-16**: Atlas: Enterprise Intelligence Phase 1, with a company strategy registry, corporate functions, agent professional profiles and mission briefs (#727).
-- **2026-12-16**: Atlas: removed the Apple Music radio feature and standardized spelling on American English (#726).
-- **2026-12-15**: Atlas: Task Center sorts waiting tasks by owner, and replaced weekly tasks close automatically (#720).
-- **2026-12-15**: Atlas: Career Execution Agent accepts an uploaded PDF or Word resume, read on the device, and files drafts in the Output Library (#718).
-- **2026-12-15**: Atlas: Mission heartbeat, a scheduled GitHub timer that re-checks open missions every 15 minutes (#716).
+- **2026-12-17**: Atlas Live Intelligence Bridge, Stage A: a read-only Context Bridge for ChatGPT, with the MCP endpoint built but switched off (#751).
+- **2026-12-17**: Atlas agent accountability, step 1: a verification gate, independent review routing and attribution (#752).
+- **2026-12-17**: Atlas missions: finance review, viability and fact-checking of sourced results run live in n8n, and launch drafts wait for owner approval (#735, #744, #742).
+- **2026-12-17**: Atlas Mac app runs goals and missions behind Touch ID, and the mission heartbeat moved to a Cloudflare Worker cron (#747, #725).
+- **2026-12-16**: Atlas Academy steps 1–2: competency profiles and assessment routes for agents (#712).
 
 ### Latest on GitHub
 
