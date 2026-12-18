@@ -15,9 +15,9 @@ I bring that same discipline to AI. I build agents and integrations with Claude,
 ### What I do
 
 - **Discovery and scoping.** Turn a stakeholder's request into requirements I label verified, proposed or needs evidence, before writing code.
-- **Agents and LLM integration.** Claude through the Anthropic API and MCP servers, OpenAI as a fallback, CrewAI multi-agent pipelines and n8n workflows wired into real tools like Stripe, Canva, GitHub and email.
-- **Integrations and data.** Policy-scoped data APIs over PostgreSQL for n8n and agents, read-only context bridges for external AI assistants, signed workflow-start paths, scheduled jobs, and durable storage for agent outputs.
-- **Shipping with guardrails.** Schema validation and citation checks on model output, fact-checking of sourced results, spend caps, human approval gates, CI tests, secret scanning, CodeQL and strict Content Security Policies.
+- **Agents and LLM integration.** Claude through the Anthropic API and MCP servers, OpenAI as a fallback, Gemini on a free tier for pilot agents, CrewAI multi-agent pipelines and n8n workflows wired into real tools like Stripe, Canva, GitHub and email.
+- **Integrations and data.** Policy-scoped data APIs over PostgreSQL for n8n and agents, read-only context bridges for external AI assistants, signed workflow-start paths, scheduled jobs, retrieval evaluations, and durable storage for agent outputs.
+- **Shipping with guardrails.** Schema validation and citation checks on model output, fact-checking of sourced results, spend caps, human approval gates, deterministic eval suites in CI, CI tests, secret scanning, CodeQL and strict Content Security Policies.
 - **Adoption.** Runbooks, setup guides and knowledge articles written in the Knowledge-Centered Service style I used on the service desk.
 
 ### Featured projects
@@ -25,9 +25,9 @@ I bring that same discipline to AI. I build agents and integrations with Claude,
 #### [Atlas](https://github.com/khaneilcampbell/ai-ops-atlas): AI operations control plane
 
 - **Problem:** I needed one place to see, plan and run every agent, workflow and repository I operate, without letting agents act unchecked.
-- **Built:** A Tauri (Rust + React/TypeScript) Mac app and a Cloudflare Pages web build around Mission Control. A goal is planned and previewed, then waits for my approval before any agent starts. Latest work includes a read-only Context Bridge that gives ChatGPT a redacted context pack (its MCP endpoint is built but switched off), a verification gate that checks sourced mission results before they count as verified, live finance review and viability steps in n8n, launch drafts that wait for my product choice, and a Mac app that runs goals and missions behind Touch ID. Earlier work includes Enterprise Intelligence Phase 1 (a company strategy registry, corporate functions, agent profiles and mission briefs), a Career Execution Agent, a Decision Center that binds each approved action to an exact plan, a Library with file signature checks, Agent Intelligence Reports, and an intelligence gateway with per-agent budgets, an emergency stop and an audit log.
-- **Stack:** TypeScript, React, Rust (Tauri), PostgreSQL, Cloudflare Pages and Workers, n8n, Claude, OpenAI API, pdf.js.
-- **Impact:** Lazy-loaded pages cut the entry bundle from 413 KB to 223 KB gzip, and the first-load split reduced the main chunk from 2,974 KB to 2,001 KB. Verified with 139 test files, Playwright visual checks and CodeQL in CI. A live reports endpoint 500 was traced to a database client behaviour and fixed, with a regression test.
+- **Built:** A Tauri (Rust + React/TypeScript) Mac app and a Cloudflare Pages web build around Mission Control. A goal is planned and previewed, then waits for my approval before any agent starts. Latest work includes mission retrieval that ranks cited Atlas memory by task and evidence strength, with every cited item logged; deterministic evidence checks on retrieved context; an agent certification rubric with expiry and suspension, backed by 199 Promptfoo cases that run in CI without model calls; and a Langfuse telemetry path that stays off until keys are configured. The runtime also moved onto an Oracle Cloud Always Free stack (Terraform, no internet ingress), with a worker that claims and reports on the first cloud review step. Earlier work includes a read-only Context Bridge that gives ChatGPT a redacted context pack (its MCP endpoint is built but switched off), a verification gate that checks sourced mission results before they count as verified, live finance review and viability steps in n8n, a Mac app that runs goals and missions behind Touch ID, Enterprise Intelligence Phase 1, a Career Execution Agent, a Decision Center that binds each approved action to an exact plan, a Library with file signature checks, and an intelligence gateway with per-agent budgets, an emergency stop and an audit log.
+- **Stack:** TypeScript, React, Rust (Tauri), PostgreSQL, Cloudflare Pages and Workers, Oracle Cloud, Terraform, n8n, Claude, OpenAI API, Gemini API, Promptfoo, Langfuse, pdf.js.
+- **Impact:** Lazy-loaded pages cut the entry bundle from 413 KB to 223 KB gzip, and the first-load split reduced the main chunk from 2,974 KB to 2,001 KB. Verified with 139 test files, Playwright visual checks and CodeQL in CI. On its own 56-query labeled retrieval set, mission retrieval recall@5 rose from 0.236 to 0.888 with zero unauthorized results across the tested methods. A live reports endpoint 500 was traced to a database client behaviour and fixed, with a regression test.
 
 #### [Benjaire Flow](https://benjaire.com/digital/flow): lead handling for small service firms
 
@@ -52,11 +52,11 @@ I bring that same discipline to AI. I build agents and integrations with Claude,
 
 ### Recent activity
 
+- **2026-12-18**: Atlas retrieval and evidence work (RAG-001): mission retrieval ranks memory by task and evidence strength, and on a 56-query labeled set recall@5 rose from 0.236 to 0.888 (#757, #771).
+- **2026-12-18**: Atlas agent certification and observability: 199 deterministic Promptfoo cases in CI, a certification rubric with expiry and suspension, and Langfuse telemetry built and off until keys are set (#761).
+- **2026-12-18**: Oracle Cloud runtime: an Always Free Terraform stack with no internet ingress, a read-only worker, and the first cloud review step (#756, #754).
+- **2026-12-18**: Gemini free-tier provider in the Atlas intelligence gateway for pilot agents, with shared quota, fail-closed behaviour, and a Workers fetch fix (#760, #762).
 - **2026-12-17**: Atlas Live Intelligence Bridge, Stage A: a read-only Context Bridge for ChatGPT, with the MCP endpoint built but switched off (#751).
-- **2026-12-17**: Atlas agent accountability, step 1: a verification gate, independent review routing and attribution (#752).
-- **2026-12-17**: Atlas missions: finance review, viability and fact-checking of sourced results run live in n8n, and launch drafts wait for owner approval (#735, #744, #742).
-- **2026-12-17**: Atlas Mac app runs goals and missions behind Touch ID, and the mission heartbeat moved to a Cloudflare Worker cron (#747, #725).
-- **2026-12-16**: Atlas Academy steps 1–2: competency profiles and assessment routes for agents (#712).
 
 ### Latest on GitHub
 
@@ -77,12 +77,12 @@ I bring that same discipline to AI. I build agents and integrations with Claude,
 
 | Area | Tools |
 |---|---|
-| **AI and agents** | Claude, Claude Code, Anthropic API, OpenAI API, MCP servers and connectors, CrewAI, n8n, Ollama |
+| **AI and agents** | Claude, Claude Code, Anthropic API, OpenAI API, Gemini API (free tier), MCP servers and connectors, CrewAI, n8n, Ollama |
 | **Languages** | Python, TypeScript, Rust (Tauri), PowerShell, SQL, Splunk SPL |
-| **Frontend and testing** | React, Tauri, Playwright visual checks, performance budgets, pdf.js |
+| **Frontend and testing** | React, Tauri, Playwright visual checks, Promptfoo evals, performance budgets, pdf.js |
 | **Data and storage** | PostgreSQL (Supabase), Cloudflare D1 and R2 |
-| **Cloud, CI/CD and infrastructure** | GitHub Actions, Cloudflare Workers, Pages and Access, Linux VPS with systemd, Docker, Git |
-| **Security and observability** | Splunk Enterprise, CodeQL, gitleaks, pip-audit, Dependabot, CSP, MITRE ATT&CK, NIST incident response |
+| **Cloud, CI/CD and infrastructure** | GitHub Actions, Cloudflare Workers, Pages and Access, Oracle Cloud Always Free, Terraform, Linux VPS with systemd, Docker, Git |
+| **Security and observability** | Splunk Enterprise, Langfuse telemetry, CodeQL, gitleaks, pip-audit, Dependabot, CSP, MITRE ATT&CK, NIST incident response |
 | **Enterprise IT** | ServiceNow, Confluence, Active Directory, Cisco Duo MFA, ITIL 4, Knowledge-Centered Service |
 
 ### Certifications
