@@ -25,7 +25,11 @@ I bring that same discipline to AI. I build agents and integrations with Claude,
 #### [Atlas](https://github.com/khaneilcampbell/ai-ops-atlas): AI operations control plane
 
 - **Problem:** I needed one place to see, plan and run every agent, workflow and repository I operate, without letting agents act unchecked.
-- **Built:** A Tauri (Rust + React/TypeScript) Mac app and a Cloudflare Pages web build around Mission Control. A goal is planned and previewed, then waits for my approval before any agent starts. Latest work (Dec 20–21) includes:
+- **Built:** A Tauri (Rust + React/TypeScript) Mac app and a Cloudflare Pages web build around Mission Control. A goal is planned and previewed, then waits for my approval before any agent starts. Latest work (Dec 20–22) includes:
+  - an Ask box that understands everyday wording, with a Claude Haiku fallback that only names work from a fixed list; the engine still plans and I still approve;
+  - Mission Receipts, a derived record of what each mission did and proved, with cloud worker reports rechecked against Atlas's own records;
+  - a real-world execution pilot with Firecrawl and Playwright tools, risk classes and approval binding, and a browser check that runs within a 384 MB container limit;
+  - CrewAI agents that work in steps, choosing read-only Atlas tools as they go, and research agents that search the web through the site with signed results;
   - a simpler workspace: one "Needs you" list, an Ask box that turns a request into a plan for approval, a guided tutorial, and Executive, Operator and Engineer views;
   - a repository health report agent on an Oracle Cloud worker, with a worker status card and a rule that every claim must cite a fact;
   - a Benjaire marketing studio with founder approval tied to each file's checksum, an emergency publishing pause and a first campaign, with posting kept manual until an account is connected;
@@ -34,7 +38,7 @@ I bring that same discipline to AI. I build agents and integrations with Claude,
   - agent reports in the Library rebuilt when a merge changes an agent.
 
   Earlier work includes a CrewAI runtime (1.15) in shadow mode, with every model call routed through an Atlas transport, code-checked outputs, spend, call, time and rate limits, and evidence provenance; mission retrieval that ranks cited Atlas memory by task; an agent certification framework with exams, expiry and suspension, backed by 199 Promptfoo cases that run in CI without model calls; a read-only Context Bridge that gives ChatGPT a redacted context pack; a verification gate for sourced mission results; live finance review steps in n8n; Atlas Studio, a validated and revisioned sidebar configuration with undo/redo and restore; and an intelligence gateway with per-agent budgets, an emergency stop and an audit log.
-- **Stack:** TypeScript, React, Rust (Tauri), PostgreSQL, Cloudflare Pages and Workers (D1, R2), Oracle Cloud, Terraform, systemd, n8n, Claude, OpenAI API, Gemini API, CrewAI, Promptfoo, Langfuse, Playwright, pdf.js, GitHub Actions.
+- **Stack:** TypeScript, React, Rust (Tauri), PostgreSQL, Cloudflare Pages and Workers (D1, R2), Oracle Cloud, Terraform, systemd, n8n, Claude, OpenAI API, Gemini API, CrewAI, Promptfoo, Langfuse, Playwright, Firecrawl, Serper, pdf.js, GitHub Actions.
 - **Impact:** Lazy-loaded pages cut the entry bundle from 413 KB to 223 KB gzip, and the first-load split reduced the main chunk from 2,974 KB to 2,001 KB. Verified with 139 test files, Playwright visual checks and CodeQL in CI. On its own 56-query labeled retrieval set, mission retrieval recall@5 rose from 0.236 to 0.888 with zero unauthorized results across the tested methods. A live Gemini pilot run passed two of three agents on a practical rubric (93.3 and 90.0) and did not pass the third (66.7), at $0 on the free tier. A systemd start timeout that stopped the new Oracle worker from sending heartbeats was fixed. The CrewAI shadow run passes with scripted answers at no model cost; it is not yet wired into the live site or workflows.
 
 #### [Benjaire Flow](https://benjaire.com/digital/flow): lead handling for small service firms
@@ -60,11 +64,11 @@ I bring that same discipline to AI. I build agents and integrations with Claude,
 
 ### Recent activity
 
-- **2026-12-21**: Atlas simplified around one "Needs you" list, an Ask box that plans work for approval, workspace views and a guided tutorial (#811, with #798–#809).
-- **2026-12-21**: Repository health report agent running on the Oracle Cloud worker, with a worker status card in the Security and Infrastructure Center (#792, #794).
-- **2026-12-21**: Library agent reports rebuild when a merge changes an agent, and the Atlas Mac app now closes after an update (#793, #796).
-- **2026-12-20**: Benjaire marketing studio: Marketing tab and first campaign, with founder approval and an emergency publishing pause (#783).
-- **2026-12-20**: Gemini free-tier pilot agents on graded practical missions, plus observability and telemetry export work (#786, #790).
+- **2026-12-22**: Ask Atlas understands everyday requests, with a Claude Haiku fallback that proposes work from a fixed list while the plan still waits for approval (#812).
+- **2026-12-22**: Mission Receipts: one plain record of what each mission did and proved, with cloud worker reports rechecked against Atlas's own records (#814).
+- **2026-12-22**: Real-world execution pilot: Firecrawl and Playwright tools with risk classes and approval binding, plus a browser check sized for a 952 MB free-tier VM (#766).
+- **2026-12-22**: CrewAI agents now work in steps, choosing read-only Atlas tools as they go, and research agents search the web through the site (#791).
+- **2026-12-22**: Mission Control trimmed to mission work; production monitoring moved to Intel → Production (#813).
 
 ### Latest on GitHub
 
