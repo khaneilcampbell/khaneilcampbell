@@ -25,7 +25,10 @@ I bring that same discipline to AI. I build agents and integrations with Claude,
 #### [Atlas](https://github.com/khaneilcampbell/ai-ops-atlas): AI operations control plane
 
 - **Problem:** I needed one place to see, plan and run every agent, workflow and repository I operate, without letting agents act unchecked.
-- **Built:** A Tauri (Rust + React/TypeScript) Mac app and a Cloudflare Pages web build around Mission Control. A goal is planned and previewed, then waits for my approval before any agent starts. Latest work (Dec 20–22) includes:
+- **Built:** A Tauri (Rust + React/TypeScript) Mac app and a Cloudflare Pages web build around Mission Control. A goal is planned and previewed, then waits for my approval before any agent starts. Latest work (Dec 20–24) includes:
+  - a workforce mission scorecard that rates each AI agent on eight weighted competencies and an autonomy readiness level, using mission records only, with competencies that lack evidence shown as unverified;
+  - a learning ledger where every lesson needs traceable evidence before it can be verified, with a record of its lifecycle, approvals and outcomes;
+  - a structured documentation-audit method for evals, where every claim is numbered and must carry an exact quote that code checks;
   - an Ask box that understands everyday wording, with a Claude Haiku fallback that only names work from a fixed list; the engine still plans and I still approve;
   - Mission Receipts, a derived record of what each mission did and proved, with cloud worker reports rechecked against Atlas's own records;
   - a real-world execution pilot with Firecrawl and Playwright tools, risk classes and approval binding, and a browser check that runs within a 384 MB container limit;
@@ -64,11 +67,11 @@ I bring that same discipline to AI. I build agents and integrations with Claude,
 
 ### Recent activity
 
-- **2026-12-22**: Ask Atlas understands everyday requests, with a Claude Haiku fallback that proposes work from a fixed list while the plan still waits for approval (#812).
-- **2026-12-22**: Mission Receipts: one plain record of what each mission did and proved, with cloud worker reports rechecked against Atlas's own records (#814).
-- **2026-12-22**: Real-world execution pilot: Firecrawl and Playwright tools with risk classes and approval binding, plus a browser check sized for a 952 MB free-tier VM (#766).
-- **2026-12-22**: CrewAI agents now work in steps, choosing read-only Atlas tools as they go, and research agents search the web through the site (#791).
-- **2026-12-22**: Mission Control trimmed to mission work; production monitoring moved to Intel → Production (#813).
+- **2026-12-24**: Workforce mission scorecard rates AI agents on eight competencies and an autonomy level, built only from mission records (#828).
+- **2026-12-24**: Learning ledger: lessons need traceable evidence before they can be verified, with a record for each lesson (#831).
+- **2026-12-24**: Documentation-audit method for evals: every claim is numbered, quoted exactly and checked by code (#826).
+- **2026-12-24**: Model calls in crew runs get their own time budget instead of the 8-second database limit (#827).
+- **2026-12-24**: One "Needs you" count shared across the header, badges and views (#832).
 
 ### Latest on GitHub
 
