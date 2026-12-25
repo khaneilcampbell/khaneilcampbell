@@ -25,7 +25,12 @@ I bring that same discipline to AI. I build agents and integrations with Claude,
 #### [Atlas](https://github.com/khaneilcampbell/ai-ops-atlas): AI operations control plane
 
 - **Problem:** I needed one place to see, plan and run every agent, workflow and repository I operate, without letting agents act unchecked.
-- **Built:** A Tauri (Rust + React/TypeScript) Mac app and a Cloudflare Pages web build around Mission Control. A goal is planned and previewed, then waits for my approval before any agent starts. Latest work (Dec 20–24) includes:
+- **Built:** A Tauri (Rust + React/TypeScript) Mac app and a Cloudflare Pages web build around Mission Control. A goal is planned and previewed, then waits for my approval before any agent starts. Latest work (Dec 20–25) includes:
+  - a release bundle with a goal picker in Mission Control and status words on mission rows, production line and meetings, where "Verified successful" appears only with a successful receipt, and an engine that refuses a mission with neither a goal nor a stated reason;
+  - one daily briefing on Mission Control (Act / Read columns), which also fixed a bug where accepted missions were never counted;
+  - grouped header search across goals, missions, tasks, Library documents and agents, with a Library sidebar entry;
+  - a faster map build that indexes paving and street pieces, with the same output;
+  - every new mission naming its goal or recording why it has none, with a goal card showing each objective's missions and receipts;
   - a workforce mission scorecard that rates each AI agent on eight weighted competencies and an autonomy readiness level, using mission records only, with competencies that lack evidence shown as unverified;
   - a learning ledger where every lesson needs traceable evidence before it can be verified, with a record of its lifecycle, approvals and outcomes;
   - a structured documentation-audit method for evals, where every claim is numbered and must carry an exact quote that code checks;
@@ -42,7 +47,7 @@ I bring that same discipline to AI. I build agents and integrations with Claude,
 
   Earlier work includes a CrewAI runtime (1.15) in shadow mode, with every model call routed through an Atlas transport, code-checked outputs, spend, call, time and rate limits, and evidence provenance; mission retrieval that ranks cited Atlas memory by task; an agent certification framework with exams, expiry and suspension, backed by 199 Promptfoo cases that run in CI without model calls; a read-only Context Bridge that gives ChatGPT a redacted context pack; a verification gate for sourced mission results; live finance review steps in n8n; Atlas Studio, a validated and revisioned sidebar configuration with undo/redo and restore; and an intelligence gateway with per-agent budgets, an emergency stop and an audit log.
 - **Stack:** TypeScript, React, Rust (Tauri), PostgreSQL, Cloudflare Pages and Workers (D1, R2), Oracle Cloud, Terraform, systemd, n8n, Claude, OpenAI API, Gemini API, CrewAI, Promptfoo, Langfuse, Playwright, Firecrawl, Serper, pdf.js, GitHub Actions.
-- **Impact:** Lazy-loaded pages cut the entry bundle from 413 KB to 223 KB gzip, and the first-load split reduced the main chunk from 2,974 KB to 2,001 KB. Verified with 139 test files, Playwright visual checks and CodeQL in CI. On its own 56-query labeled retrieval set, mission retrieval recall@5 rose from 0.236 to 0.888 with zero unauthorized results across the tested methods. A live Gemini pilot run passed two of three agents on a practical rubric (93.3 and 90.0) and did not pass the third (66.7), at $0 on the free tier. A systemd start timeout that stopped the new Oracle worker from sending heartbeats was fixed. The CrewAI shadow run passes with scripted answers at no model cost; it is not yet wired into the live site or workflows.
+- **Impact:** Lazy-loaded pages cut the entry bundle from 413 KB to 223 KB gzip, and the first-load split reduced the main chunk from 2,974 KB to 2,001 KB. Verified with 139 test files, Playwright visual checks and CodeQL in CI. On its own 56-query labeled retrieval set, mission retrieval recall@5 rose from 0.236 to 0.888 with zero unauthorized results across the tested methods. A live Gemini pilot run passed two of three agents on a practical rubric (93.3 and 90.0) and did not pass the third (66.7), at $0 on the free tier. A systemd start timeout that stopped the new Oracle worker from sending heartbeats was fixed. The CrewAI shadow run passes with scripted answers at no model cost; it is not yet wired into the live site or workflows. The map build for a 300-repository catalog went from about 2.8 s to about 1 s in the cloud container.
 
 #### [Benjaire Flow](https://benjaire.com/digital/flow): lead handling for small service firms
 
@@ -67,11 +72,10 @@ I bring that same discipline to AI. I build agents and integrations with Claude,
 
 ### Recent activity
 
-- **2026-12-24**: Workforce mission scorecard rates AI agents on eight competencies and an autonomy level, built only from mission records (#828).
-- **2026-12-24**: Learning ledger: lessons need traceable evidence before they can be verified, with a record for each lesson (#831).
-- **2026-12-24**: Documentation-audit method for evals: every claim is numbered, quoted exactly and checked by code (#826).
-- **2026-12-24**: Model calls in crew runs get their own time budget instead of the 8-second database limit (#827).
-- **2026-12-24**: One "Needs you" count shared across the header, badges and views (#832).
+- **2026-12-25**: Release bundle: goal picker in Mission Control, status words on mission rows, and an engine that refuses a mission with no goal and no reason (#838).
+- **2026-12-25**: Mission Control opens with one daily briefing (Act / Read), and the brief now counts accepted missions correctly (#839).
+- **2026-12-25**: Header search now groups goals, missions, tasks, Library documents and agents, with a Library entry in the sidebar (#835).
+- **2026-12-24**: Every new mission names its goal or says why it has none, with a goal card for each objective (#833).
 
 ### Latest on GitHub
 
