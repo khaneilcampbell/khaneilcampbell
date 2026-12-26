@@ -25,7 +25,10 @@ I bring that same discipline to AI. I build agents and integrations with Claude,
 #### [Atlas](https://github.com/khaneilcampbell/ai-ops-atlas): AI operations control plane
 
 - **Problem:** I needed one place to see, plan and run every agent, workflow and repository I operate, without letting agents act unchecked.
-- **Built:** A Tauri (Rust + React/TypeScript) Mac app and a Cloudflare Pages web build around Mission Control. A goal is planned and previewed, then waits for my approval before any agent starts. Latest work (Dec 20–25) includes:
+- **Built:** A Tauri (Rust + React/TypeScript) Mac app and a Cloudflare Pages web build around Mission Control. A goal is planned and previewed, then waits for my approval before any agent starts. Latest work (Dec 20–26) includes:
+  - Compass objective creation: a New objective form on the Compass header and in Business > Goals, with up to three suggested objectives per area drawn from existing records, and autofill for fields left untouched;
+  - crew runs that check free-tier Gemini quota for every agent before the first call, stop Gemini retries before the crew's own time limit, and report a crew timeout plainly;
+  - an Oracle Cloud worker heartbeat that names the commit its image was built from, so the code a VM is running can be traced;
   - a release bundle with a goal picker in Mission Control and status words on mission rows, production line and meetings, where "Verified successful" appears only with a successful receipt, and an engine that refuses a mission with neither a goal nor a stated reason;
   - one daily briefing on Mission Control (Act / Read columns), which also fixed a bug where accepted missions were never counted;
   - grouped header search across goals, missions, tasks, Library documents and agents, with a Library sidebar entry;
@@ -72,10 +75,10 @@ I bring that same discipline to AI. I build agents and integrations with Claude,
 
 ### Recent activity
 
+- **2026-12-26**: Compass objectives can be created from a New objective form, with suggestions and autofill drawn from existing records (#842).
+- **2026-12-26**: Crew runs check free Gemini quota before starting and report crew timeouts clearly (#830).
+- **2026-12-26**: The Oracle Cloud worker heartbeat names the build commit its image came from, so the running code can be traced (#849).
 - **2026-12-25**: Release bundle: goal picker in Mission Control, status words on mission rows, and an engine that refuses a mission with no goal and no reason (#838).
-- **2026-12-25**: Mission Control opens with one daily briefing (Act / Read), and the brief now counts accepted missions correctly (#839).
-- **2026-12-25**: Header search now groups goals, missions, tasks, Library documents and agents, with a Library entry in the sidebar (#835).
-- **2026-12-24**: Every new mission names its goal or says why it has none, with a goal card for each objective (#833).
 
 ### Latest on GitHub
 
