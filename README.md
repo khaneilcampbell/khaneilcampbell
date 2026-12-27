@@ -26,6 +26,7 @@ I bring that same discipline to AI. I build agents and integrations with Claude,
 
 - **Problem:** I needed one place to see, plan and run every agent, workflow and repository I operate, without letting agents act unchecked.
 - **Built:** A Tauri (Rust + React/TypeScript) Mac app and a Cloudflare Pages web build around Mission Control. A goal is planned and previewed, then waits for my approval before any agent starts. Latest work (Dec 20–26) includes:
+  - a Knowledge review import that reads files, pasted text and links on the device, screens each passage, and links batches to a mission or objective so mission runs favor that knowledge;
   - Compass objective creation: a New objective form on the Compass header and in Business > Goals, with up to three suggested objectives per area drawn from existing records, and autofill for fields left untouched;
   - crew runs that check free-tier Gemini quota for every agent before the first call, stop Gemini retries before the crew's own time limit, and report a crew timeout plainly;
   - an Oracle Cloud worker heartbeat that names the commit its image was built from, so the code a VM is running can be traced;
@@ -75,6 +76,7 @@ I bring that same discipline to AI. I build agents and integrations with Claude,
 
 ### Recent activity
 
+- **2026-12-26**: Knowledge review import reads files, pasted text and links on the device, and mission runs favor knowledge linked to that mission (#850).
 - **2026-12-26**: Compass objectives can be created from a New objective form, with suggestions and autofill drawn from existing records (#842).
 - **2026-12-26**: Crew runs check free Gemini quota before starting and report crew timeouts clearly (#830).
 - **2026-12-26**: The Oracle Cloud worker heartbeat names the build commit its image came from, so the running code can be traced (#849).
