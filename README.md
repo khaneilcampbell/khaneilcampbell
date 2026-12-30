@@ -25,7 +25,15 @@ I bring that same discipline to AI. I build agents and integrations with Claude,
 #### [Atlas](https://github.com/khaneilcampbell/ai-ops-atlas): AI operations control plane
 
 - **Problem:** I needed one place to see, plan and run every agent, workflow and repository I operate, without letting agents act unchecked.
-- **Built:** A Tauri (Rust + React/TypeScript) Mac app and a Cloudflare Pages web build around Mission Control. A goal is planned and previewed, then waits for my approval before any agent starts. Latest work (Dec 20–26) includes:
+- **Built:** A Tauri (Rust + React/TypeScript) Mac app and a Cloudflare Pages web build around Mission Control. A goal is planned and previewed, then waits for my approval before any agent starts. Latest work (Dec 27–30) includes:
+  - a read-only executive assessment that reads Atlas's records with SELECT only, computes production gaps in code and uses Gemini on the free tier to rank them; each finding carries its evidence, owner and approval, and unread sources are flagged rather than reported as clean;
+  - an owner route for agent AI settings with validation, revision history and rollback, plus per-job AI history and a mission cost preview;
+  - a mission outcome view that shows what was requested, what really ran, and which products are verified or still need review;
+  - accepted live missions filed as Markdown reports in the Library, with dry runs never filed;
+  - a ready-made mission chip for the executive assessment, and a fix to a plan cost estimate with every ready-made plan now tested;
+  - a gated manual workflow for rebuilding the Oracle worker, which refuses any plan other than replacing the worker VM.
+
+  Work from Dec 20–26 includes:
   - a Knowledge review import that reads files, pasted text and links on the device, screens each passage, and links batches to a mission or objective so mission runs favor that knowledge;
   - Compass objective creation: a New objective form on the Compass header and in Business > Goals, with up to three suggested objectives per area drawn from existing records, and autofill for fields left untouched;
   - crew runs that check free-tier Gemini quota for every agent before the first call, stop Gemini retries before the crew's own time limit, and report a crew timeout plainly;
@@ -51,7 +59,7 @@ I bring that same discipline to AI. I build agents and integrations with Claude,
 
   Earlier work includes a CrewAI runtime (1.15) in shadow mode, with every model call routed through an Atlas transport, code-checked outputs, spend, call, time and rate limits, and evidence provenance; mission retrieval that ranks cited Atlas memory by task; an agent certification framework with exams, expiry and suspension, backed by 199 Promptfoo cases that run in CI without model calls; a read-only Context Bridge that gives ChatGPT a redacted context pack; a verification gate for sourced mission results; live finance review steps in n8n; Atlas Studio, a validated and revisioned sidebar configuration with undo/redo and restore; and an intelligence gateway with per-agent budgets, an emergency stop and an audit log.
 - **Stack:** TypeScript, React, Rust (Tauri), PostgreSQL, Cloudflare Pages and Workers (D1, R2), Oracle Cloud, Terraform, systemd, n8n, Claude, OpenAI API, Gemini API, CrewAI, Promptfoo, Langfuse, Playwright, Firecrawl, Serper, pdf.js, GitHub Actions.
-- **Impact:** Lazy-loaded pages cut the entry bundle from 413 KB to 223 KB gzip, and the first-load split reduced the main chunk from 2,974 KB to 2,001 KB. Verified with 139 test files, Playwright visual checks and CodeQL in CI. On its own 56-query labeled retrieval set, mission retrieval recall@5 rose from 0.236 to 0.888 with zero unauthorized results across the tested methods. A live Gemini pilot run passed two of three agents on a practical rubric (93.3 and 90.0) and did not pass the third (66.7), at $0 on the free tier. A systemd start timeout that stopped the new Oracle worker from sending heartbeats was fixed. The CrewAI shadow run passes with scripted answers at no model cost; it is not yet wired into the live site or workflows. The map build for a 300-repository catalog went from about 2.8 s to about 1 s in the cloud container.
+- **Impact:** The executive assessment runs on Gemini's free tier with no paid fallback, and its findings are checked against Atlas's own records. Lazy-loaded pages cut the entry bundle from 413 KB to 223 KB gzip, and the first-load split reduced the main chunk from 2,974 KB to 2,001 KB. Verified with 139 test files, Playwright visual checks and CodeQL in CI. On its own 56-query labeled retrieval set, mission retrieval recall@5 rose from 0.236 to 0.888 with zero unauthorized results across the tested methods. A live Gemini pilot run passed two of three agents on a practical rubric (93.3 and 90.0) and did not pass the third (66.7), at $0 on the free tier. A systemd start timeout that stopped the new Oracle worker from sending heartbeats was fixed. The CrewAI shadow run passes with scripted answers at no model cost; it is not yet wired into the live site or workflows. The map build for a 300-repository catalog went from about 2.8 s to about 1 s in the cloud container.
 
 #### [Benjaire Flow](https://benjaire.com/digital/flow): lead handling for small service firms
 
@@ -76,11 +84,10 @@ I bring that same discipline to AI. I build agents and integrations with Claude,
 
 ### Recent activity
 
-- **2026-12-26**: Knowledge review import reads files, pasted text and links on the device, and mission runs favor knowledge linked to that mission (#850).
-- **2026-12-26**: Compass objectives can be created from a New objective form, with suggestions and autofill drawn from existing records (#842).
-- **2026-12-26**: Crew runs check free Gemini quota before starting and report crew timeouts clearly (#830).
-- **2026-12-26**: The Oracle Cloud worker heartbeat names the build commit its image came from, so the running code can be traced (#849).
-- **2026-12-25**: Release bundle: goal picker in Mission Control, status words on mission rows, and an engine that refuses a mission with no goal and no reason (#838).
+- **2026-12-30**: Atlas can be configured from its own app: agent AI settings with validation and rollback, per-job AI history, and a Free AI only mode for missions (#865).
+- **2026-12-30**: Read-only executive assessment ranks production gaps from Atlas's records on Gemini's free tier, with evidence, owner and approval on every finding (#866, #869, #871).
+- **2026-12-30**: Mission outcome view shows what ran, what is verified and what still needs review; accepted live missions are filed to the Library (#868).
+- **2026-12-28**: Gated manual workflow for rebuilding the Oracle worker, with each plan checked so that only the worker VM is replaced (#859).
 
 ### Latest on GitHub
 
