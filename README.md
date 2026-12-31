@@ -25,7 +25,14 @@ I bring that same discipline to AI. I build agents and integrations with Claude,
 #### [Atlas](https://github.com/khaneilcampbell/ai-ops-atlas): AI operations control plane
 
 - **Problem:** I needed one place to see, plan and run every agent, workflow and repository I operate, without letting agents act unchecked.
-- **Built:** A Tauri (Rust + React/TypeScript) Mac app and a Cloudflare Pages web build around Mission Control. A goal is planned and previewed, then waits for my approval before any agent starts. Latest work (Dec 27–30) includes:
+- **Built:** A Tauri (Rust + React/TypeScript) Mac app and a Cloudflare Pages web build around Mission Control. A goal is planned and previewed, then waits for my approval before any agent starts. Latest work (Dec 27–31) includes:
+  - a daily 8 AM executive assessment ("Yusuf") that runs under standing approval, with a findings ledger that follows each finding across assessments;
+  - a Learning Library (L-1 to L-3) with an Add a book screen;
+  - KNOW-001 steps 1–4: a skill standard, vault sync v2, a Refresh vault button and cloud knowledge search;
+  - crews that try Claude Haiku first with free Gemini as backup, hold failing cloud job kinds and ask to raise a mission budget instead of stopping, and report which checks failed and why;
+  - a free rules check on every live mission result (RELIABILITY-001 Phase 3);
+  - service-limit gauge tiles in Intel, exposed through the API;
+  - ready-made Oracle worker images for faster rebuilds;
   - a read-only executive assessment that reads Atlas's records with SELECT only, computes production gaps in code and uses Gemini on the free tier to rank them; each finding carries its evidence, owner and approval, and unread sources are flagged rather than reported as clean;
   - an owner route for agent AI settings with validation, revision history and rollback, plus per-job AI history and a mission cost preview;
   - a mission outcome view that shows what was requested, what really ran, and which products are verified or still need review;
@@ -84,10 +91,11 @@ I bring that same discipline to AI. I build agents and integrations with Claude,
 
 ### Recent activity
 
-- **2026-12-30**: Atlas can be configured from its own app: agent AI settings with validation and rollback, per-job AI history, and a Free AI only mode for missions (#865).
-- **2026-12-30**: Read-only executive assessment ranks production gaps from Atlas's records on Gemini's free tier, with evidence, owner and approval on every finding (#866, #869, #871).
-- **2026-12-30**: Mission outcome view shows what ran, what is verified and what still needs review; accepted live missions are filed to the Library (#868).
-- **2026-12-28**: Gated manual workflow for rebuilding the Oracle worker, with each plan checked so that only the worker VM is replaced (#859).
+- **2026-12-31**: A daily 8 AM executive assessment now runs under standing approval, and its findings ledger tracks each finding across runs (#889, #891).
+- **2026-12-31**: Failed cloud crews keep which checks failed and why, and a free rules check runs on every live mission result (#896, #898).
+- **2026-12-31**: Failing cloud job kinds are held, and a mission budget raise is requested instead of stopping the run (#895).
+- **2026-12-31**: Learning Library with an Add a book screen, and service-limit gauges in Intel exposed through the API (#885, #894).
+- **2026-12-30**: Crews try Claude Haiku first with free Gemini as backup, and KNOW-001 adds vault sync v2 and cloud knowledge search (#878, #882).
 
 ### Latest on GitHub
 
