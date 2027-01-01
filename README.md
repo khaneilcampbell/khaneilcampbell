@@ -26,7 +26,7 @@ I bring that same discipline to AI. I build agents and integrations with Claude,
 
 - **Problem:** I needed one place to see, plan and run every agent, workflow and repository I operate, without letting agents act unchecked.
 - **Built:** A Tauri (Rust + React/TypeScript) Mac app and a Cloudflare Pages web build around Mission Control. A goal is planned and previewed, then waits for my approval before any agent starts. Latest work (Dec 27–31) includes:
-  - a daily 8 AM executive assessment ("Yusuf") that runs under standing approval, with a findings ledger that follows each finding across assessments;
+  - a daily 8 AM executive assessment (\"Yusuf\") that runs under standing approval, with a findings ledger that follows each finding across assessments;
   - a Learning Library (L-1 to L-3) with an Add a book screen;
   - KNOW-001 steps 1–4: a skill standard, vault sync v2, a Refresh vault button and cloud knowledge search;
   - crews that try Claude Haiku first with free Gemini as backup, hold failing cloud job kinds and ask to raise a mission budget instead of stopping, and report which checks failed and why;
@@ -45,7 +45,7 @@ I bring that same discipline to AI. I build agents and integrations with Claude,
   - Compass objective creation: a New objective form on the Compass header and in Business > Goals, with up to three suggested objectives per area drawn from existing records, and autofill for fields left untouched;
   - crew runs that check free-tier Gemini quota for every agent before the first call, stop Gemini retries before the crew's own time limit, and report a crew timeout plainly;
   - an Oracle Cloud worker heartbeat that names the commit its image was built from, so the code a VM is running can be traced;
-  - a release bundle with a goal picker in Mission Control and status words on mission rows, production line and meetings, where "Verified successful" appears only with a successful receipt, and an engine that refuses a mission with neither a goal nor a stated reason;
+  - a release bundle with a goal picker in Mission Control and status words on mission rows, production line and meetings, where \"Verified successful\" appears only with a successful receipt, and an engine that refuses a mission with neither a goal nor a stated reason;
   - one daily briefing on Mission Control (Act / Read columns), which also fixed a bug where accepted missions were never counted;
   - grouped header search across goals, missions, tasks, Library documents and agents, with a Library sidebar entry;
   - a faster map build that indexes paving and street pieces, with the same output;
@@ -57,11 +57,11 @@ I bring that same discipline to AI. I build agents and integrations with Claude,
   - Mission Receipts, a derived record of what each mission did and proved, with cloud worker reports rechecked against Atlas's own records;
   - a real-world execution pilot with Firecrawl and Playwright tools, risk classes and approval binding, and a browser check that runs within a 384 MB container limit;
   - CrewAI agents that work in steps, choosing read-only Atlas tools as they go, and research agents that search the web through the site with signed results;
-  - a simpler workspace: one "Needs you" list, an Ask box that turns a request into a plan for approval, a guided tutorial, and Executive, Operator and Engineer views;
+  - a simpler workspace: one \"Needs you\" list, an Ask box that turns a request into a plan for approval, a guided tutorial, and Executive, Operator and Engineer views;
   - a repository health report agent on an Oracle Cloud worker, with a worker status card and a rule that every claim must cite a fact;
   - a Benjaire marketing studio with founder approval tied to each file's checksum, an emergency publishing pause and a first campaign, with posting kept manual until an account is connected;
   - Gemini free-tier pilot agents running graded practical missions, with a seven-day pilot;
-  - an "Is Atlas working?" observability view and a telemetry export with daily span caps and a circuit breaker;
+  - an \"Is Atlas working?\" observability view and a telemetry export with daily span caps and a circuit breaker;
   - agent reports in the Library rebuilt when a merge changes an agent.
 
   Earlier work includes a CrewAI runtime (1.15) in shadow mode, with every model call routed through an Atlas transport, code-checked outputs, spend, call, time and rate limits, and evidence provenance; mission retrieval that ranks cited Atlas memory by task; an agent certification framework with exams, expiry and suspension, backed by 199 Promptfoo cases that run in CI without model calls; a read-only Context Bridge that gives ChatGPT a redacted context pack; a verification gate for sourced mission results; live finance review steps in n8n; Atlas Studio, a validated and revisioned sidebar configuration with undo/redo and restore; and an intelligence gateway with per-agent budgets, an emergency stop and an audit log.
@@ -91,11 +91,11 @@ I bring that same discipline to AI. I build agents and integrations with Claude,
 
 ### Recent activity
 
+- **2026-12-31**: Skills by role: 50 tested skills (standard SKILL.md packages with eval cases and rules checks), with 11 agents assigned them (#904).
 - **2026-12-31**: A daily 8 AM executive assessment now runs under standing approval, and its findings ledger tracks each finding across runs (#889, #891).
 - **2026-12-31**: Failed cloud crews keep which checks failed and why, and a free rules check runs on every live mission result (#896, #898).
 - **2026-12-31**: Failing cloud job kinds are held, and a mission budget raise is requested instead of stopping the run (#895).
 - **2026-12-31**: Learning Library with an Add a book screen, and service-limit gauges in Intel exposed through the API (#885, #894).
-- **2026-12-30**: Crews try Claude Haiku first with free Gemini as backup, and KNOW-001 adds vault sync v2 and cloud knowledge search (#878, #882).
 
 ### Latest on GitHub
 
